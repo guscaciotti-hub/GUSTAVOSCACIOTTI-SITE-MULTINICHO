@@ -95,6 +95,13 @@ function canal(){
   if(!form) return;
   var resp = {}, enviado = false;
 
+  /* no celular, os botões param direto no formulário, sem passar pelo texto da seção */
+  function noForm(){ if(innerWidth <= 820) form.scrollIntoView({ block: 'start' }); }
+  document.querySelectorAll('a[href="#diagnostico"], a[href="/#diagnostico"]').forEach(function(l){
+    l.addEventListener('click', function(e){ if(innerWidth <= 820){ e.preventDefault(); noForm(); } });
+  });
+  if(location.hash === '#diagnostico') setTimeout(noForm, 80);
+
   /* botão fixo do celular: aparece depois do hero e some no formulário */
   var fixo = document.querySelector('.fixo'), vis = {};
   if(fixo && 'IntersectionObserver' in window){
